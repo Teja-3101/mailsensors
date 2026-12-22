@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MailPulse AI — Intelligent Email Intelligence, Priority Prediction & Workflow Orchestration</title>
+  <meta name="description" content="Client-side AI-powered Email Intelligence, Explainable Priority Prediction, and Automated Workflow Orchestration platform." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%234f46e5'/%3E%3Cstop offset='1' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M7 11l9 6 9-6M7 11v10h18V11' stroke='%23fff' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">MailPulse AI</div>
+          <div class="brand-sub">Email Intelligence OS</div>
+        </div>
+      </div>
+
+      <div class="nav-section-label">Workspace</div>
+      <nav class="nav-list" id="navList">
+        <button class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          Command Center
+        </button>
+        <button class="nav-item" data-view="inbox">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+          Smart Inbox
+          <span class="nav-badge danger" id="badgeP0">0</span>
+        </button>
+        <button class="nav-item" data-view="analyze">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275Z"/></svg>
+          Analyze &amp; Simulate
+        </button>
+      </nav>
+
+      <div class="nav-section-label">Orchestration</div>
+      <nav class="nav-list">
+        <button class="nav-item" data-view="workflows">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v3a3 3 0 0 0 3 3h6"/><polyline points="15 12 18 15 15 18"/></svg>
+          Workflows
+          <span class="nav-badge" id="badgeWf">0</span>
+        </button>
+        <button class="nav-item" data-view="logs">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+          Orchestration Log
+          <span class="nav-badge" id="badgeLogs">0</span>
+        </button>
+        <button class="nav-item" data-view="analytics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          Analytics &amp; VIPs
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="engine-status">
+          <span class="status-dot"></span>
+          <span>NLP Scoring Engine v2.4</span>
+        </div>
+        <p id="engineMetaText">Running 100% client-side with explainable rules &amp; local persistence.</p>
+        <div class="sidebar-footer-btns">
+          <button class="btn btn-secondary btn-sm" id="btnResetDemo" style="flex:1" title="Restore original demo inbox and rules">Reset Demo</button>
+          <button class="btn btn-secondary btn-sm" id="btnShortcuts" title="Keyboard shortcuts">?</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-col">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div style="min-width:0">
+            <h1 class="page-title" id="pageTitle">Command Center</h1>
+            <p class="page-subtitle" id="pageSubtitle">Real-time email intelligence, priority prediction &amp; automated workflow execution</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="search-trigger" id="cmdTrigger" title="Open Command Palette (Ctrl+K)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span>Quick jump…</span>
+            <span class="kbd">Ctrl+K</span>
+          </button>
+
+          <button class="live-pill" id="liveToggleBtn" title="Simulate incoming emails in real time">
+            <span class="live-dot"></span>
+            <span class="live-text">Live Ingest: OFF</span>
+          </button>
+
+          <button class="btn btn-primary btn-sm" id="quickAnalyzeBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span class="hide-xs">Simulate</span>
+          </button>
+
+          <button class="btn btn-secondary btn-icon" id="themeToggleBtn" aria-label="Toggle dark mode" title="Switch Light / Dark theme">
+            <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="view-scroll" id="viewRoot"></main>
+    </div>
+  </div>
+
+  <!-- Workflow Rule Builder Modal -->
+  <div class="modal-backdrop" id="wfModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="wfModalTitle">Create Workflow Rule</h3>
+        <button class="btn btn-ghost btn-icon" data-close-modal="wfModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="wfModalBody"></div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" data-close-modal="wfModal">Cancel</button>
+        <button class="btn btn-primary" id="wfSaveBtn">Save Workflow Rule</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Command Palette Modal -->
+  <div class="modal-backdrop" id="cmdModal">
+    <div class="modal-box" style="max-width:520px">
+      <div class="modal-head" style="padding:12px 14px">
+        <input class="input w-full" id="cmdInput" placeholder="Search views, emails, actions, or presets…" autocomplete="off" />
+      </div>
+      <div class="modal-body" id="cmdList" style="padding:10px;max-height:360px"></div>
+    </div>
+  </div>
+
+  <!-- Keyboard Shortcuts Modal -->
+  <div class="modal-backdrop" id="shortcutsModal">
+    <div class="modal-box" style="max-width:440px">
+      <div class="modal-head">
+        <h3>Keyboard Shortcuts</h3>
+        <button class="btn btn-ghost btn-icon" data-close-modal="shortcutsModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="shortcutsBody"></div>
+    </div>
+  </div>
+
+  <!-- Webhook Payload Inspector Modal -->
+  <div class="modal-backdrop" id="payloadModal">
+    <div class="modal-box" style="max-width:560px">
+      <div class="modal-head">
+        <h3 id="payloadModalTitle">Webhook Payload</h3>
+        <button class="btn btn-ghost btn-icon" data-close-modal="payloadModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="payloadModalBody"></div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" id="copyPayloadBtn">Copy JSON</button>
+        <button class="btn btn-primary" data-close-modal="payloadModal">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Scripts (classic order for file://, Go Live, AND GitHub Pages compatibility) -->
+  <script src="./js/data.js"></script>
+  <script src="./js/engine.js"></script>
+  <script src="./js/workflows.js"></script>
+  <script src="./js/charts.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
