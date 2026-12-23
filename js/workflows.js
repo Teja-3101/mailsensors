@@ -17,7 +17,7 @@ window.MailPulse = window.MailPulse || {};
   ];
 
   MP.ACTION_TYPES = [
-    { id: 'assign', label: 'Assign Team', placeholder: 'secops / exec / legal / finance / support / sales / eng' },
+    { id: 'assign', label: 'Assign Team', placeholder: 'billing / tech / security / sales / hr / legal / access / exec' },
     { id: 'tag', label: 'Apply Label', placeholder: 'e.g. SECURITY-P0' },
     { id: 'ticket', label: 'Create Ticket', placeholder: 'Prefix e.g. JIRA-SEC' },
     { id: 'alert', label: 'Notify Channel', placeholder: 'e.g. #secops-war-room' },
@@ -235,12 +235,14 @@ window.MailPulse = window.MailPulse || {};
       });
     });
 
-    const teamObj = (MP.TEAM_MEMBERS || []).find((m) => m.id === assignedTeam) || (MP.TEAM_MEMBERS || [])[7];
+    const teamObj = (MP.TEAM_MEMBERS || []).find((m) => m.id === assignedTeam) || (MP.TEAM_MEMBERS || [])[1];
 
     return {
       assignedTeamId: teamObj.id,
       assignedTeamName: teamObj.name,
+      assignedDepartment: teamObj.department || teamObj.name,
       assignedTeamLead: teamObj.lead,
+      assignedTeamEmail: teamObj.email || 'inbox@mailpulse.ai',
       assignedTeamColor: teamObj.color,
       assignedTeamAvatar: teamObj.avatar,
       tags: Array.from(assignedTags),

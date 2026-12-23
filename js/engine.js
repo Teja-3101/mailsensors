@@ -41,36 +41,36 @@ window.MailPulse = window.MailPulse || {};
 
   const CATEGORY_RULES = [
     {
-      category: 'Security & Incident',
-      keywords: ['siem', 'token', 'unauthorized', 'cve-', 'kms', 'ransomware', 'breach', 'phishing', 'mfa', 'waf', 'edr', 'credential', 'exploit', 'lateral movement', 'security', 'spoofed', 'bastion']
+      category: 'Billing & Invoices',
+      keywords: ['invoice', 'inv-', 'billing', 'payment', 'refund', 'wire', 'ach', 'overdue', 'w-9', 'treasury', 'settlement', 'penalty', 'auto-debit', 'accounts payable', 'cost center', 'charge', 'charged', 'double charged', 'duplicate', 'discrepancy', 'receipt', 'reimbursement', 'transaction', 'credit card', 'bank', 'late fee']
     },
     {
-      category: 'Legal & Compliance',
-      keywords: ['gdpr', 'dpa', 'subpoena', 'regulatory', 'compliance', 'counsel', 'redline', 'statutory', 'article 17', 'audit log', 'indemnity', 'msa-', 'legal', 'erasure']
+      category: 'Technical Support & Incidents',
+      keywords: ['502', '500 errors', 'outage', 'timeout', 'api', 'server', 'crash', 'crashes', 'bug', 'latency', 'p99', 'hotfix', 'rollback', 'deploy', 'release v', 'canary', 'flamegraph', 'worker-pod', 'database', 'sup-', 'ticket', 'error', 'not working', 'broken', 'slow', 'webhook', 'debug', 'incident', 'down', 'software', 'integration', 'wifi', 'laptop issue']
     },
     {
-      category: 'Finance & Billing',
-      keywords: ['invoice', 'wire', 'ach', 'overdue', 'w-9', 'treasury', 'settlement', 'penalty', 'auto-debit', 'accounts payable', 'billing', 'payment', 'cost center', 'refund']
+      category: 'Security & Compliance',
+      keywords: ['siem', 'unauthorized', 'cve-', 'kms', 'ransomware', 'breach', 'phishing', 'waf', 'edr', 'credential', 'exploit', 'lateral movement', 'security', 'spoofed', 'bastion', 'soc 2', 'soc2', 'iso 27001', 'penetration test', 'pentest', 'gdpr', 'compliance', 'audit', 'hacked', 'hack', 'malware', 'virus', 'data leak', 'vulnerability', 'encryption', 'token', 'suspicious login']
     },
     {
-      category: 'Executive & VIP',
-      keywords: ['board meeting', 'board deck', 'series b', 'investor', 'data-room', 'arr forecast', 'executive summary', 'horizonvc', 'ceo', 'traction memo', 'net retention']
+      category: 'Sales & Procurement',
+      keywords: ['quote', 'pricing', 'procurement', 'purchase order', 'rfp', 'proposal', 'seats', 'upgrade', 'enterprise upgrade', 'order form', 'discount', 'annual', 'expansion', 'vendor', 'demo', 'renewal', 'buy', 'purchase', 'plan', 'partnership', 'trial', 'subscription', 'sales', 'arr', 'deal', 'close this']
     },
     {
-      category: 'Customer Support',
-      keywords: ['ticket', 'sup-', '502', '500 errors', 'outage', 'cancel', 'canceling', 'sla breach', 'webhooks failed', 'scim', 'okta', 'broken', 'crashes', 'export', 'onboarding', 'blocked']
+      category: 'HR & Onboarding',
+      keywords: ['onboarding', 'new hire', 'hr', 'human resources', 'payroll', 'salary', 'offer letter', 'benefits', 'leave', 'pto', 'parental leave', 'vacation', 'hiring', 'interview', 'resume', 'candidate', 'background check', 'employee', 'orientation', 'joining', 'resignation', 'appraisal', 'tax form', 'laptop setup', 'direct deposit']
     },
     {
-      category: 'Sales & Growth',
-      keywords: ['enterprise upgrade', 'seats', 'quote', 'order form', 'procurement', 'pricing', 'discount', 'annual', 'arr', 'expansion', 'proposal', 'vendor', 'demo', 'renewal']
+      category: 'Legal & Contracts',
+      keywords: ['legal', 'contract', 'nda', 'msa', 'msa-', 'redline', 'counsel', 'lawyer', 'attorney', 'lawsuit', 'subpoena', 'indemnity', 'liability', 'clause', 'arbitration', 'termination', 'agreement', 'terms', 'addendum', 'copyright', 'trademark', 'signature', 'countersign', 'dpa', 'statutory', 'notice']
     },
     {
-      category: 'Engineering',
-      keywords: ['deploy', 'release v', 'canary', 'latency', 'p99', 'flamegraph', 'hotfix', 'pr #', 'rollback', 'build #', 'regression', 'hackathon', 'worker-pod']
+      category: 'Account & Access Management',
+      keywords: ['account locked', 'locked out', 'cannot login', 'cannot log in', 'password reset', 'reset password', 'mfa', '2fa', 'two-factor', 'authenticator', 'sso', 'saml', 'okta', 'scim', 'role', 'permission', 'permissions', 'grant access', 'admin access', 'provisioning', 'deactivate', 'user access', 'login', 'sign in', 'sign-in', 'access request']
     },
     {
-      category: 'Newsletter & Promo',
-      keywords: ['unsubscribe', 'digest', 'newsletter', 'flash sale', 'promo', 'webinar', 'ebook', 'roundup', 'tips to optimize', 'yaml tricks', 'holiday offer']
+      category: 'Executive & Escalations',
+      keywords: ['board meeting', 'board deck', 'board of directors', 'executive', 'escalation', 'escalate', 'ceo', 'cfo', 'coo', 'founder', 'investor', 'series b', 'data-room', 'horizonvc', 'leadership', 'director', 'vip', 'urgent escalation', 'press release', 'acquisition', 'traction memo', 'quarterly review']
     }
   ];
 
@@ -114,25 +114,29 @@ window.MailPulse = window.MailPulse || {};
 
   function classifyCategory(subject, body, senderEmail, vipEntry) {
     const full = `${subject} ${subject} ${body} ${senderEmail}`.toLowerCase();
-    let bestCat = 'Customer Support';
+    let bestCat = 'Technical Support & Incidents';
     let bestScore = -1;
     const scores = {};
+    const matchedKeywords = {};
 
     CATEGORY_RULES.forEach((rule) => {
       let s = 0;
+      const hitsList = [];
       rule.keywords.forEach((kw) => {
         const re = new RegExp(`\\b${escapeRegExp(kw)}`, 'gi');
         const hits = (full.match(re) || []).length;
         if (hits > 0) {
-          // Subject boost
-          const inSubj = new RegExp(`\\b${escapeRegExp(kw)}`, 'i').test(subject) ? 1.8 : 0;
-          s += Math.min(hits, 3) * 1.4 + inSubj;
+          const inSubj = new RegExp(`\\b${escapeRegExp(kw)}`, 'i').test(subject) ? 2.2 : 0;
+          s += Math.min(hits, 3) * 1.6 + inSubj;
+          hitsList.push(kw);
         }
       });
-      if (vipEntry && rule.category === 'Executive & VIP' && vipEntry.category === 'Executive') {
-        s += 2.6;
+      if (vipEntry && rule.category === 'Executive & Escalations' && vipEntry.category === 'Executive & Escalations') {
+        s += 3.2;
+        hitsList.push('VIP Executive');
       }
       scores[rule.category] = Math.round(s * 10) / 10;
+      matchedKeywords[rule.category] = hitsList.slice(0, 6);
       if (s > bestScore) {
         bestScore = s;
         bestCat = rule.category;
@@ -140,13 +144,23 @@ window.MailPulse = window.MailPulse || {};
     });
 
     if (bestScore <= 0.5) {
-      bestCat = 'Engineering';
+      bestCat = 'Technical Support & Incidents';
     }
 
     const total = Object.values(scores).reduce((a, b) => a + b, 0) || 1;
-    const confidence = Math.min(98, Math.max(62, Math.round(58 + (bestScore / total) * 42)));
+    const confidence = Math.min(100, Math.max(68, Math.round(62 + (bestScore / total) * 40)));
 
-    return { category: bestCat, categoryConfidence: confidence, categoryScores: scores };
+    const ranked = Object.entries(scores)
+      .filter(([, val]) => val > 0)
+      .sort((a, b) => b[1] - a[1])
+      .map(([cat, val]) => ({
+        category: cat,
+        teamId: recommendTeam(cat),
+        score: val,
+        keywords: matchedKeywords[cat] || []
+      }));
+
+    return { category: bestCat, categoryConfidence: confidence, categoryScores: scores, matchedKeywords, ranked };
   }
 
   function analyzeSentiment(text) {
@@ -249,14 +263,15 @@ window.MailPulse = window.MailPulse || {};
 
   function recommendTeam(category) {
     switch (category) {
-      case 'Security & Incident': return 'secops';
-      case 'Executive & VIP': return 'exec';
-      case 'Legal & Compliance': return 'legal';
-      case 'Finance & Billing': return 'finance';
-      case 'Customer Support': return 'support';
-      case 'Sales & Growth': return 'sales';
-      case 'Engineering': return 'eng';
-      default: return 'triage';
+      case 'Billing & Invoices': return 'billing';
+      case 'Technical Support & Incidents': return 'tech';
+      case 'Security & Compliance': return 'security';
+      case 'Sales & Procurement': return 'sales';
+      case 'HR & Onboarding': return 'hr';
+      case 'Legal & Contracts': return 'legal';
+      case 'Account & Access Management': return 'access';
+      case 'Executive & Escalations': return 'exec';
+      default: return 'tech';
     }
   }
 
@@ -274,7 +289,7 @@ window.MailPulse = window.MailPulse || {};
     const vipEntry = vipList.find((v) => v.email.toLowerCase() === senderEmail) ||
       vipList.find((v) => senderEmail.endsWith('@' + v.domain.toLowerCase()) && ['ceo@', 'ciso@', 'cto@', 'vp-', 'counsel@', 'board'].some((p) => senderEmail.startsWith(p)));
 
-    const { category, categoryConfidence, categoryScores } = classifyCategory(subject, body, senderEmail, vipEntry);
+    const { category, categoryConfidence, categoryScores, matchedKeywords, ranked } = classifyCategory(subject, body, senderEmail, vipEntry);
     const entities = extractEntities(combined);
     const sentiment = analyzeSentiment(combined);
     const actionItems = extractActionItems(body);
@@ -335,15 +350,15 @@ window.MailPulse = window.MailPulse || {};
 
     // 5. Category risk baseline
     const catBonus = {
-      'Security & Incident': 14,
-      'Legal & Compliance': 12,
-      'Executive & VIP': 9,
-      'Finance & Billing': 6,
-      'Customer Support': 6,
-      'Sales & Growth': 10,
-      'Engineering': 6,
-      'Newsletter & Promo': -12
-    }[category] || 0;
+      'Security & Compliance': 15,
+      'Executive & Escalations': 14,
+      'Technical Support & Incidents': 12,
+      'Legal & Contracts': 11,
+      'Billing & Invoices': 9,
+      'Account & Access Management': 8,
+      'Sales & Procurement': 7,
+      'HR & Onboarding': 4
+    }[category] || 4;
     if (catBonus !== 0) {
       factors.push({ label: `Category Prior (${category})`, delta: catBonus, color: catBonus > 0 ? '#2563eb' : '#64748b', detail: `${categoryConfidence}% conf.` });
       score += catBonus;
@@ -355,7 +370,7 @@ window.MailPulse = window.MailPulse || {};
       factors.push({ label: 'Negative Sentiment / Risk', delta: sPts, color: '#ea580c', detail: sentiment.negMatches.slice(0, 3).join(', ') });
       score += sPts;
       sentiment.negMatches.forEach((tok) => highlightedTokens.push({ token: tok, type: 'negative' }));
-    } else if (sentiment.label === 'Positive' && category === 'Sales & Growth') {
+    } else if (sentiment.label === 'Positive' && category === 'Sales & Procurement') {
       factors.push({ label: 'Buying Intent Sentiment', delta: 6, color: '#0891b2', detail: sentiment.posMatches.slice(0, 2).join(', ') });
       score += 6;
     }
@@ -386,7 +401,13 @@ window.MailPulse = window.MailPulse || {};
     score = Math.max(2, Math.min(99, Math.round(score)));
     const tierMeta = getTierMeta(score);
     const suggestedTeamId = recommendTeam(category);
-    const teamObj = (MP.TEAM_MEMBERS || []).find((t) => t.id === suggestedTeamId) || { name: 'General Inbox', lead: 'Auto Triage' };
+    const teamObj = (MP.TEAM_MEMBERS || []).find((t) => t.id === suggestedTeamId) || { id: 'triage', name: 'General Inbox', department: 'General / Support', lead: 'Auto Triage', email: 'inbox@mailpulse.ai', color: '#64748b' };
+    const primaryKeywords = matchedKeywords[category] || [];
+    const secondaryCandidate = ranked.find((r) => r.teamId !== suggestedTeamId && r.score >= 1.4 && r.category !== 'Newsletter & Promo');
+    const secondaryTeamObj = secondaryCandidate ? (MP.TEAM_MEMBERS || []).find((t) => t.id === secondaryCandidate.teamId) : null;
+    const routingReason = primaryKeywords.length
+      ? `Matched ${primaryKeywords.slice(0, 4).map((k) => `"${k}"`).join(', ')} — best solved by ${teamObj.department || teamObj.name}.`
+      : `General inquiry fallback routed to ${teamObj.department || teamObj.name} for manual review.`;
 
     const analysis = {
       score,
@@ -399,6 +420,7 @@ window.MailPulse = window.MailPulse || {};
       category,
       categoryConfidence,
       categoryScores,
+      matchedKeywords,
       isVip: Boolean(vipEntry),
       vipInfo: vipEntry || null,
       sentiment,
@@ -409,7 +431,22 @@ window.MailPulse = window.MailPulse || {};
       highlightedTokens: Array.from(new Map(highlightedTokens.map((t) => [t.token.toLowerCase(), t])).values()),
       suggestedTeamId,
       suggestedTeamName: teamObj.name,
-      noiseProbability: category === 'Newsletter & Promo' ? Math.max(76, 100 - score) : Math.max(2, Math.min(35, 38 - score * 0.5))
+      suggestedDepartment: teamObj.department || teamObj.name,
+      suggestedTeamLead: teamObj.lead,
+      suggestedTeamEmail: teamObj.email || 'support@mailpulse.ai',
+      suggestedTeamColor: teamObj.color || '#4f46e5',
+      secondaryDepartment: secondaryTeamObj ? {
+        id: secondaryTeamObj.id,
+        department: secondaryTeamObj.department || secondaryTeamObj.name,
+        name: secondaryTeamObj.name,
+        lead: secondaryTeamObj.lead,
+        color: secondaryTeamObj.color,
+        email: secondaryTeamObj.email,
+        keywords: secondaryCandidate.keywords.slice(0, 3)
+      } : null,
+      routingReason,
+      primaryKeywords,
+      noiseProbability: Math.max(2, Math.min(35, 34 - score * 0.45))
     };
 
     analysis.replies = generateReplies(email, analysis);

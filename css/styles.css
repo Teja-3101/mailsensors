@@ -1001,3 +1001,182 @@ pre.code-block {
   .live-pill span.live-text { display: none; }
   .view-scroll { padding: 14px; }
 }
+
+/* ==========================================================================
+   Department Assignment Banner & Routing Result Card
+   ========================================================================== */
+.dept-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-subtle);
+  border-left-width: 5px;
+  background: var(--bg-card);
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.dept-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+.dept-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  color: #fff;
+  font-weight: 800;
+  font-size: 13.5px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-xs);
+}
+.dept-eyebrow {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.dept-name {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.dept-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.dept-reason {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 5px;
+  padding: 6px 9px;
+  border-radius: 7px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+}
+.batch-results-grid {
+  display: grid;
+  gap: 10px;
+}
+.batch-row-card {
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--primary);
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: var(--bg-card);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   Departments Board Tab (Auto-shown after sending an email)
+   ========================================================================== */
+.dept-board-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.dept-board-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-subtle);
+  border-top: 4px solid var(--primary);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.14s, box-shadow 0.14s, border-color 0.14s;
+}
+.dept-board-card:hover {
+  box-shadow: var(--shadow-sm);
+}
+.dept-board-card.just-assigned {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft), var(--shadow-md);
+  animation: deptPop 0.35s ease;
+}
+@keyframes deptPop {
+  0% { transform: scale(0.985); }
+  60% { transform: scale(1.012); }
+  100% { transform: scale(1); }
+}
+.dept-board-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.dept-board-title {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+.dept-board-sub {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.dept-stats-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.dept-email-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: 240px;
+  overflow-y: auto;
+}
+.dept-email-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: border-color 0.12s, background 0.12s;
+}
+.dept-email-row:hover {
+  border-color: var(--primary);
+  background: var(--bg-card-hover);
+}
+.dept-email-row.is-new {
+  border-color: var(--success);
+  background: var(--success-soft);
+}
+.dept-email-subj {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dept-email-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: 2px;
+}
+@media (max-width: 960px) {
+  .dept-board-grid { grid-template-columns: 1fr; }
+}
