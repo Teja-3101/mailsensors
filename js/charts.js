@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MailPulse AI — Zero-Dependency Crisp SVG Chart Suite
+   Email Intelligence — Zero-Dependency Crisp SVG Chart Suite
    ========================================================================== */
 window.MailPulse = window.MailPulse || {};
 

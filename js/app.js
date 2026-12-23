@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MailPulse AI — Main Application Controller
+   Email Intelligence — Main Application Controller
    State persistence (localStorage), routing, views, live stream & shortcuts
    ========================================================================== */
 (function () {
@@ -1136,7 +1136,7 @@ Production API gateway keeps throwing 502 errors and server timeouts blocking ou
             <div class="empty-state" style="padding:36px 20px">
               <div style="font-size:30px;margin-bottom:6px">📬</div>
               <h4>Type an email or click a preset</h4>
-              <p>As soon as you enter a subject or message, MailPulse AI will predict priority and show the exact department to assign it to.</p>
+              <p>As soon as you enter a subject or message, Email Intelligence will predict priority and show the exact department to assign it to.</p>
             </div>
           </div>`;
         return;

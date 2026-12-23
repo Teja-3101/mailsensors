@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MailPulse AI — Email Intelligence & Explainable Priority Prediction Engine
+   Email Intelligence — Priority Prediction & Explainability Engine
    Zero-dependency deterministic NLP + weighted scoring model (client-side)
    ========================================================================== */
 window.MailPulse = window.MailPulse || {};

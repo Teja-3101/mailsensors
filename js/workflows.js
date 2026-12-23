@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MailPulse AI — Workflow Orchestration & Rule Execution Engine
+   Email Intelligence — Workflow Orchestration & Rule Execution Engine
    Evaluates IF/AND/OR conditions, runs actions, produces audit traces
    ========================================================================== */
 window.MailPulse = window.MailPulse || {};

@@ -1,4 +1,4 @@
-# MailPulse AI — Intelligent Email Intelligence, Priority Prediction & Workflow Orchestration System
+# Email Intelligence — Priority Prediction & Workflow Orchestration System
 
 An interactive, zero-backend web application built with **HTML, CSS, and JavaScript** that analyzes incoming emails, predicts priority scores with **Explainable AI breakdowns**, classifies intent/sentiment, extracts deadlines & dollar amounts, drafts tone-aware replies, and automatically executes **IF/THEN workflow orchestration rules**.
 
@@ -33,7 +33,7 @@ An interactive, zero-backend web application built with **HTML, CSS, and JavaScr
    ```bash
    git init
    git add .
-   git commit -m "Initial commit: MailPulse AI"
+   git commit -m "Initial commit: Email Intelligence"
    git branch -M main
    git remote add origin https://github.com/<your-username>/<your-repo-name>.git
    git push -u origin main

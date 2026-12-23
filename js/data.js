@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MailPulse AI — Exact 8 Departments, Workflows, Presets & Sample Emails
+   Email Intelligence — Exact 8 Departments, Workflows, Presets & Sample Emails
    ========================================================================== */
 window.MailPulse = window.MailPulse || {};
 
