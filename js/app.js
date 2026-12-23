@@ -4,7 +4,7 @@
    ========================================================================== */
 (function () {
   const MP = window.MailPulse;
-  const STORAGE_KEY = 'mailpulse_ai_state_v2';
+  const STORAGE_KEY = 'mailpulse_ai_state_v3';
 
   const VIEW_META = {
     dashboard: { title: 'Command Center', sub: 'Real-time email intelligence, priority prediction & automated workflow execution' },
